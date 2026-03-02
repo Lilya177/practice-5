@@ -1,0 +1,144 @@
+$bg: #f4f4f8;
+$panel: #ffffff;
+$border: rgba(0, 0, 0, 0.12);
+$primary: #6366f1;
+$danger: #ef4444;
+
+.page {
+  min-height: 100vh;
+  padding: 20px;
+  background: $bg;
+  font-family: Arial, sans-serif;
+}
+
+.toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+
+  .title {
+    font-size: 24px;
+    font-weight: bold;
+  }
+
+  .btn {
+    padding: 8px 12px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    background-color: $primary;
+    color: white;
+    font-weight: bold;
+    &:hover {
+      opacity: 0.9;
+    }
+  }
+}
+
+.list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+}
+
+.productCard {
+  background: $panel;
+  border: 1px solid $border;
+  border-radius: 8px;
+  padding: 15px;
+  width: 250px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+
+  h3 {
+    margin: 0 0 8px 0;
+  }
+
+  p {
+    margin: 4px 0;
+  }
+
+  .actions {
+    display: flex;
+    gap: 6px;
+    margin-top: 10px;
+
+    .btn-edit {
+      background-color: $primary;
+      color: white;
+      padding: 6px 10px;
+      border-radius: 6px;
+      border: none;
+      cursor: pointer;
+    }
+
+    .btn-delete {
+      background-color: $danger;
+      color: white;
+      padding: 6px 10px;
+      border-radius: 6px;
+      border: none;
+      cursor: pointer;
+    }
+  }
+}
+
+/* Модалка */
+.modalBackdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.modal {
+  background: $panel;
+  padding: 20px;
+  border-radius: 10px;
+  width: 400px;
+
+  h2 {
+    margin-top: 0;
+  }
+
+  .formField {
+    margin-bottom: 12px;
+    display: flex;
+    flex-direction: column;
+
+    label {
+      font-weight: bold;
+      margin-bottom: 4px;
+    }
+
+    input {
+      padding: 6px 10px;
+      border-radius: 6px;
+      border: 1px solid $border;
+    }
+  }
+
+  .modalActions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+
+    button {
+      padding: 6px 12px;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    .btn-cancel {
+      background: #ccc;
+    }
+
+    .btn-save {
+      background: $primary;
+      color: white;
+    }
+  }
+}
