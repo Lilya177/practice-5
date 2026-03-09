@@ -1,13 +1,36 @@
-import axios from "axios";
+const API_URL = "http://localhost:3000/api/glasses";
 
-const apiClient = axios.create({
-  baseURL: "http://localhost:3000/api", // адрес backend
-  headers: { "Content-Type": "application/json" },
-});
+export async function getGlasses() {
+  const res = await fetch(API_URL);
+  return res.json();
+}
 
-export const api = {
-  getProducts: () => apiClient.get("/products").then(res => res.data),
-  createProduct: (product) => apiClient.post("/products", product).then(res => res.data),
-  updateProduct: (id, product) => apiClient.patch(`/products/${id}`, product).then(res => res.data),
-  deleteProduct: (id) => apiClient.delete(`/products/${id}`)
-};
+export async function createGlasses(data) {
+  const res = await fetch(API_URL, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify(data),
+  });
+
+  return res.json();
+}
+
+export async function deleteGlasses(id) {
+  await fetch(`${API_URL}/${id}`, {
+    method: "DELETE",
+  });
+}
+
+export async function updateGlasses(id, data) {
+  const res = await fetch(`${API_URL}/${id}`, {
+    method: "PATCH",
+    headers: {
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify(data),
+  });
+
+  return res.json();
+}
